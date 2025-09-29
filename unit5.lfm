@@ -1,0 +1,132 @@
+object Form5: TForm5
+  Left = 263
+  Height = 290
+  Top = 114
+  Width = 358
+  Caption = 'Form5'
+  ClientHeight = 290
+  ClientWidth = 358
+  LCLVersion = '3.4.0.0'
+  object DBGrid1: TDBGrid
+    Left = 16
+    Height = 160
+    Top = 88
+    Width = 688
+    Color = clWindow
+    Columns = <>
+    DataSource = DataSource5
+    TabOrder = 0
+  end
+  object Button1: TButton
+    Left = 56
+    Height = 25
+    Top = 256
+    Width = 75
+    Caption = 'Сохранить'
+    TabOrder = 1
+    OnClick = Button1Click
+  end
+  object Button2: TButton
+    Left = 192
+    Height = 25
+    Top = 256
+    Width = 75
+    Caption = 'Отменить'
+    TabOrder = 2
+    OnClick = Button2Click
+  end
+  object IBConnection5: TIBConnection
+    Connected = True
+    LoginPrompt = False
+    DatabaseName = 'C:\os\OSMEH.FDB'
+    KeepConnection = False
+    Password = 'regina'
+    Transaction = SQLTransaction5
+    UserName = 'SYSDBA'
+    CheckTransactionParams = False
+    UseConnectionCharSetIfNone = False
+    Left = 32
+    Top = 24
+  end
+  object SQLTransaction5: TSQLTransaction
+    Active = True
+    Database = IBConnection5
+    Left = 128
+    Top = 24
+  end
+  object SQLQuery5: TSQLQuery
+    IndexName = 'DEFAULT_ORDER'
+    MaxIndexesCount = 4
+    FieldDefs = <    
+      item
+        Name = 'ID_TRANSACTION'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'TRANSACTION_DATE'
+        DataType = ftDateTime
+        Precision = -1
+      end    
+      item
+        Name = 'EXCHANGE_AMOUNT'
+        DataType = ftBCD
+        Precision = 18
+        Size = 3
+      end    
+      item
+        Name = 'SOURCE_AMOUNT'
+        DataType = ftBCD
+        Precision = 18
+        Size = 2
+      end    
+      item
+        Name = 'TARGET_AMOUNT'
+        DataType = ftBCD
+        Precision = 18
+        Size = 2
+      end    
+      item
+        Name = 'EXCHANGE_RATE'
+        DataType = ftBCD
+        Precision = 18
+        Size = 4
+      end    
+      item
+        Name = 'ID_CURRENCY'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'ID_COURSE'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'ID_CLIENT'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'ID_EXCHANGE_POINT'
+        DataType = ftInteger
+        Precision = -1
+      end>
+    Active = True
+    AutoCalcFields = False
+    Database = IBConnection5
+    Transaction = SQLTransaction5
+    SQL.Strings = (
+      'select * from Transaction'
+    )
+    Params = <>
+    Macros = <>
+    Left = 216
+    Top = 24
+  end
+  object DataSource5: TDataSource
+    DataSet = SQLQuery5
+    Left = 288
+    Top = 32
+  end
+end

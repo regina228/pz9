@@ -1,0 +1,76 @@
+object Form4: TForm4
+  Left = 1042
+  Height = 316
+  Top = 124
+  Width = 349
+  Caption = 'Form4'
+  ClientHeight = 316
+  ClientWidth = 349
+  LCLVersion = '3.4.0.0'
+  object DBGrid4: TDBGrid
+    Left = 24
+    Height = 184
+    Top = 144
+    Width = 288
+    Color = clWindow
+    Columns = <>
+    DataSource = DataSource4
+    TabOrder = 0
+  end
+  object IBConnection4: TIBConnection
+    Connected = True
+    LoginPrompt = False
+    DatabaseName = 'C:\os\OSMEH.FDB'
+    KeepConnection = False
+    Password = 'regina'
+    Transaction = SQLTransaction4
+    UserName = 'SYSDBA'
+    CheckTransactionParams = False
+    UseConnectionCharSetIfNone = False
+    Left = 50
+    Top = 22
+  end
+  object SQLQuery4: TSQLQuery
+    IndexName = 'DEFAULT_ORDER'
+    MaxIndexesCount = 4
+    FieldDefs = <    
+      item
+        Name = 'ID_EXCHANGE_POINT'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'ADDRESS'
+        DataType = ftString
+        Precision = -1
+        Size = 30
+      end    
+      item
+        Name = 'CONTACT_INFO'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end>
+    Active = True
+    Database = IBConnection4
+    Transaction = SQLTransaction4
+    SQL.Strings = (
+      'SELECT * FROM ExchangePoint'
+    )
+    Params = <>
+    Macros = <>
+    Left = 144
+    Top = 32
+  end
+  object SQLTransaction4: TSQLTransaction
+    Active = True
+    Database = IBConnection4
+    Left = 216
+    Top = 22
+  end
+  object DataSource4: TDataSource
+    DataSet = SQLQuery4
+    Left = 256
+    Top = 80
+  end
+end

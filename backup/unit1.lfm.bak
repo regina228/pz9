@@ -1,0 +1,94 @@
+object Form1: TForm1
+  Left = 311
+  Height = 296
+  Top = 134
+  Width = 320
+  Caption = 'Form1'
+  ClientHeight = 296
+  ClientWidth = 320
+  LCLVersion = '3.4.0.0'
+  object DBGrid1: TDBGrid
+    Left = 8
+    Height = 160
+    Top = 80
+    Width = 264
+    Color = clWindow
+    Columns = <>
+    DataSource = DataSource1
+    TabOrder = 0
+  end
+  object Button1: TButton
+    Left = 32
+    Height = 25
+    Top = 248
+    Width = 75
+    Caption = 'Сохранить'
+    TabOrder = 1
+    OnClick = Button1Click
+  end
+  object Button2: TButton
+    Left = 168
+    Height = 25
+    Top = 248
+    Width = 75
+    Caption = 'Отменить'
+    TabOrder = 2
+    OnClick = Button2Click
+  end
+  object IBConnection1: TIBConnection
+    Connected = True
+    LoginPrompt = False
+    DatabaseName = 'C:\os\OSMEH.FDB'
+    KeepConnection = False
+    Password = 'regina'
+    Transaction = SQLTransaction1
+    UserName = 'SYSDBA'
+    CheckTransactionParams = False
+    UseConnectionCharSetIfNone = False
+    Left = 40
+    Top = 26
+  end
+  object SQLTransaction1: TSQLTransaction
+    Active = True
+    Database = IBConnection1
+    Left = 120
+    Top = 24
+  end
+  object SQLQuery1: TSQLQuery
+    IndexName = 'DEFAULT_ORDER'
+    MaxIndexesCount = 4
+    FieldDefs = <    
+      item
+        Name = 'ID_CURRENCY'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'NAME'
+        DataType = ftString
+        Precision = -1
+        Size = 15
+      end    
+      item
+        Name = 'CODE'
+        DataType = ftString
+        Precision = -1
+        Size = 10
+      end>
+    Active = True
+    Database = IBConnection1
+    Transaction = SQLTransaction1
+    SQL.Strings = (
+      'SELECT * FROM Currency'
+    )
+    Params = <>
+    Macros = <>
+    Left = 200
+    Top = 26
+  end
+  object DataSource1: TDataSource
+    DataSet = SQLQuery1
+    Left = 264
+    Top = 32
+  end
+end

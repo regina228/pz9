@@ -1,0 +1,76 @@
+object Form3: TForm3
+  Left = 675
+  Height = 240
+  Top = 121
+  Width = 320
+  Caption = 'Form3'
+  ClientHeight = 240
+  ClientWidth = 320
+  LCLVersion = '3.4.0.0'
+  object DBGrid1: TDBGrid
+    Left = 32
+    Height = 216
+    Top = 120
+    Width = 416
+    Color = clWindow
+    Columns = <>
+    DataSource = DataSource3
+    TabOrder = 0
+  end
+  object IBConnection3: TIBConnection
+    Connected = True
+    LoginPrompt = False
+    DatabaseName = 'C:\os\OSMEH.FDB'
+    KeepConnection = False
+    Password = 'regina'
+    Transaction = SQLTransaction2
+    UserName = 'SYSDBA'
+    CheckTransactionParams = False
+    UseConnectionCharSetIfNone = False
+    Left = 40
+    Top = 24
+  end
+  object SQLTransaction2: TSQLTransaction
+    Active = True
+    Database = IBConnection3
+    Left = 133
+    Top = 24
+  end
+  object SQLQuery3: TSQLQuery
+    IndexName = 'DEFAULT_ORDER'
+    MaxIndexesCount = 4
+    FieldDefs = <    
+      item
+        Name = 'ID_COURSE'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'COURSE_DATE'
+        DataType = ftDate
+        Precision = -1
+      end    
+      item
+        Name = 'COURSE_BAZA'
+        DataType = ftBCD
+        Precision = 18
+        Size = 4
+      end>
+    Active = True
+    AutoCalcFields = False
+    Database = IBConnection3
+    Transaction = SQLTransaction2
+    SQL.Strings = (
+      'SELECT * FROM Course'
+    )
+    Params = <>
+    Macros = <>
+    Left = 202
+    Top = 33
+  end
+  object DataSource3: TDataSource
+    DataSet = SQLQuery3
+    Left = 264
+    Top = 40
+  end
+end
